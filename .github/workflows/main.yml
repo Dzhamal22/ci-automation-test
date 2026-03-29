@@ -1,0 +1,23 @@
+name: CI-Check-Project
+
+# Запуск при каждом пуше в ветку main
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # Запуск на виртуальном сервере Linux
+
+    steps:
+      # 1. Шаг клонирования (проверяет, что код доступен)
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. Шаг проверки сборки (имитируем проверку файлов)
+      - name: Build check
+        run: |
+          echo "Проверка структуры проекта..."
+          ls -la
+          [ -f index.html ] && echo "index.html найден!" || exit 1
+          echo "Сборка (проверка) прошла успешно!"
